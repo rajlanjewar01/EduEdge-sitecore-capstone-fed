@@ -1,0 +1,169 @@
+# Sitecore JSS Route Definition for EduEdge Headless Learning Hub assignment
+id: home-page
+
+fields:
+  pageTitle: EduEdge Headless Learning Hub - Master Modern Web Development
+
+placeholders:
+  # ----------------------------------------------------
+  # Header Placeholder
+  # ----------------------------------------------------
+  jss-header:
+    - componentName: NavigationBar
+      fields:
+        logoText: "EduEdge"
+        logoImage:
+          src: "/assets/images/logo.svg"
+          alt: "EduEdge Logo"
+        navLinks:
+          - title: "Courses"
+            url: "/courses"
+          - title: "Resources"
+            url: "/resources"
+          - title: "Paths"
+            url: "/paths"
+          - title: "Community"
+            url: "/community"
+          - title: "About"
+            url: "/about"
+        allowLanguageSwitching: true
+        searchPlaceholder: "Search"
+
+  # ----------------------------------------------------
+  # Main Placeholder
+  # ----------------------------------------------------
+  jss-main:
+    # Rendering 1: Hero Banner
+    - componentName: HeroBanner
+      fields:
+        heading: "Master Modern Headless Web Development"
+        body: |
+          <p>Explore hands-on tracks in React, Next.js, and Sitecore JSS.</p>
+        primaryCta:
+          text: "Get Started"
+          url: "/get-started"
+        secondaryCta:
+          text: "View Curriculum"
+          url: "/curriculum"
+        heroImage:
+          src: "/assets/images/hero-illustration.svg"
+          alt: "React, Next.js, and Sitecore JSS architecture illustration"
+
+    # Rendering 2: Feature Promo Grid
+    - componentName: FeatureGrid
+      params:
+        columns: "3"
+        theme: "Light"
+      fields:
+        features:
+          - title: "React & Next.js Basics"
+            icon: "/assets/icons/react.svg"
+          - title: "Headless CMS Integration"
+            icon: "/assets/icons/cms.svg"
+          - title: "Sitecore Architecture"
+            icon: "/assets/icons/sitecore.svg"
+
+    # Rendering 3: Interactive Resource Catalog
+    - componentName: InteractiveResourceCatalog
+      params:
+        defaultCategory: "All"
+        enableFiltering: "true"
+        enableBookmarking: "true"
+      fields:
+        sectionTitle: "Interactive Learning Resource Catalog"
+        searchPlaceholderText: "Search courses, tags, or skills..."
+        resources:
+          - id: "res-1"
+            title: "Building Next.js Apps with JSS"
+            rating: "4.8"
+            tags: ["Next.js", "Sitecore JSS", "Intermediate"]
+            authorName: "Alex Rivera"
+            ctaText: "Explore Module"
+            ctaUrl: "/courses/nextjs-jss"
+            isFeatured: true
+          - id: "res-2"
+            title: "GraphQL & Layout Service Deep Dive"
+            rating: "4.9"
+            tags: ["Headless", "GraphQL", "Advanced"]
+            authorName: "Sarah Chen"
+            ctaText: "Explore Module"
+            ctaUrl: "/courses/graphql-deep-dive"
+            isFeatured: true
+          - id: "res-3"
+            title: "TypeScript for Headless Components"
+            rating: "4.7"
+            tags: ["TypeScript", "React", "Beginner"]
+            authorName: "Marcus Vance"
+            ctaText: "Explore Module"
+            ctaUrl: "/courses/typescript-headless"
+            isFeatured: false
+          - id: "res-4"
+            title: "State Management with React Hooks"
+            rating: "4.6"
+            tags: ["React", "Intermediate"]
+            authorName: "Elena Rostova"
+            ctaText: "Explore Module"
+            ctaUrl: "/courses/react-hooks"
+            isFeatured: false
+          - id: "res-5"
+            title: "Configuring Sitecore Placeholders"
+            rating: "4.8"
+            tags: ["JSS", "Sitecore", "Advanced"]
+            authorName: "Dave Kincaid"
+            ctaText: "Explore Module"
+            ctaUrl: "/courses/sitecore-placeholders"
+            isFeatured: false
+          - id: "res-6"
+            title: "Dynamic Rendering Parameters"
+            rating: "4.5"
+            tags: ["JSS", "React", "Intermediate"]
+            authorName: "Tariq Mahmood"
+            ctaText: "Explore Module"
+            ctaUrl: "/courses/rendering-parameters"
+            isFeatured: false
+
+    # Rendering 4: Newsletter Signup
+    - componentName: NewsletterSignup
+      fields:
+        heading: "Newsletter / NewsletterSignup"
+        subheading: "Sign up to our newsletter to make it immediately useful as assignment specification."
+        inputPlaceholder: "Enter email address"
+        buttonText: "Subscribe"
+        disclaimerText: |
+          By clicking an email, you agree to common terms and receive privacy. For continuity proof, you will access our <a href='/privacy'>Terms of Privacy policy</a>.
+
+  # ----------------------------------------------------
+  # Footer Placeholder
+  # ----------------------------------------------------
+  jss-footer:
+    - componentName: GlobalFooter
+      fields:
+        columns:
+          - heading: "Quick Links"
+            links:
+              - text: "About Us"
+                url: "/about"
+              - text: "Blog"
+                url: "/blog"
+              - text: "Contact Us"
+                url: "/contact"
+          - heading: "Resources"
+            links:
+              - text: "Resources"
+                url: "/resources"
+              - text: "Terms of Service"
+                url: "/terms"
+              - text: "Case Studies"
+                url: "/case-studies"
+          - heading: "Sitecore JSS Guides"
+            links:
+              - text: "Sitecore JSS Guides"
+                url: "/guides"
+              - text: "Sitecore JSS Quick Tips"
+                url: "/tips"
+              - text: "Sitecore JSS Market Guides"
+                url: "/market-guides"
+          - heading: "Legal & Social Icons"
+            links:
+              - text: "Privacy Policy"
+                url: "/privacy"

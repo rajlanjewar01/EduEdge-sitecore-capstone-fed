@@ -1,0 +1,23 @@
+function generateComponentSrc(componentName: string): string {
+  return `import { Text, Field, withDatasourceCheck } from '@sitecore-jss/sitecore-jss-nextjs';
+import { ComponentProps } from 'lib/component-props';
+import { JSX } from 'react';
+
+type ${componentName}Props = ComponentProps & {
+  fields: {
+    heading: Field<string>;
+  };
+};
+
+const ${componentName} = (props: ${componentName}Props): JSX.Element => (
+  <div>
+    <p>${componentName} Component</p>
+    <Text field={props.fields.heading} />
+  </div>
+);
+
+export default withDatasourceCheck()<${componentName}Props>(${componentName});
+`;
+}
+
+export default generateComponentSrc;

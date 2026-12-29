@@ -1,0 +1,15 @@
+sign-in: Sign In
+skip-to-content: Skip to main content
+main-navigation: Main navigation
+open-menu: Open menu
+close-menu: Close menu
+language: Language
+category-filter-label: Filter by category
+category-all: All
+catalog-results-one: Showing 1 Course & Resource
+catalog-results-other: Showing {{count}} Courses & Resources
+catalog-empty: No resources match your search.
+favorite: Favorite
+rating: Rated {{rating}} out of 5
+newsletter-success: Thanks for signing up!
+social-links: Social media

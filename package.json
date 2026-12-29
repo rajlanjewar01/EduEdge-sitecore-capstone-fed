@@ -1,0 +1,88 @@
+{
+  "name": "sitecore-capstone-fed",
+  "description": "EduEdge Headless Learning Hub - Sitecore JSS + Next.js capstone",
+  "version": "0.1.0",
+  "private": true,
+  "config": {
+    "appName": "sitecore-capstone-fed",
+    "rootPlaceholders": [
+      "jss-header",
+      "jss-main",
+      "jss-footer"
+    ],
+    "sitecoreConfigPath": "/App_Config/Include/zzz",
+    "graphQLEndpointPath": "/sitecore/api/graph/edge",
+    "language": "en",
+    "templates": [
+      "nextjs"
+    ]
+  },
+  "author": {
+    "name": "Sitecore Corporation",
+    "url": "https://jss.sitecore.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sitecore/jss.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sitecore/jss/issues"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@fontsource-variable/public-sans": "^6.0.1",
+    "@sitecore-jss/sitecore-jss-nextjs": "~23.0.0",
+    "next": "^16.2.0",
+    "next-localization": "^0.12.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@sitecore-jss/sitecore-jss-cli": "~23.0.0",
+    "@sitecore-jss/sitecore-jss-dev-tools": "~23.0.0",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/nextjs-vite": "^11.0.3",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^24.10.4",
+    "@types/react": "^19.1.7",
+    "@types/react-dom": "^19.1.7",
+    "chalk": "~4.1.2",
+    "constant-case": "^3.0.4",
+    "cross-env": "~10.0.0",
+    "dotenv-flow": "^4.1.0",
+    "eslint": "^9.15.0",
+    "eslint-config-next": "^16.2.0",
+    "eslint-config-prettier": "^8.6.0",
+    "eslint-plugin-prettier": "^4.2.1",
+    "js-yaml": "^4.1.0",
+    "npm-run-all": "~4.1.5",
+    "prettier": "^2.8.3",
+    "storybook": "^11.0.3",
+    "tailwindcss": "^4.3.5",
+    "ts-node": "^10.9.1",
+    "tsconfig-paths": "^4.1.2",
+    "typescript": "~5.9.0",
+    "vite": "^8.4.2"
+  },
+  "scripts": {
+    "bootstrap": "ts-node --require dotenv-flow/config --project tsconfig.scripts.json scripts/bootstrap.ts",
+    "build": "cross-env NODE_ENV=production npm-run-all --serial bootstrap next:build",
+    "build-storybook": "storybook build",
+    "build:disconnected": "cross-env JSS_MODE=disconnected npm run build",
+    "jss": "jss",
+    "lint": "eslint ./src/**/*.tsx ./src/**/*.ts ./scripts/**/*.ts",
+    "next:build": "next build --webpack",
+    "next:dev": "cross-env NODE_OPTIONS='--inspect' next dev --webpack",
+    "next:start": "next start",
+    "scaffold": "ts-node --project tsconfig.scripts.json scripts/scaffold-component/index.ts",
+    "start": "cross-env NODE_ENV=development JSS_MODE=disconnected npm-run-all --serial bootstrap --parallel next:dev start:disconnected-proxy start:watch-components",
+    "start:connected": "cross-env NODE_ENV=development npm-run-all --serial bootstrap --parallel next:dev start:watch-components",
+    "start:disconnected-production": "cross-env NODE_ENV=production JSS_MODE=disconnected npm-run-all --serial build --parallel next:start start:disconnected-proxy",
+    "start:disconnected-proxy": "ts-node --project tsconfig.scripts.json ./scripts/disconnected-mode-proxy.ts",
+    "start:production": "cross-env-shell NODE_ENV=production npm-run-all --serial bootstrap next:build next:start",
+    "start:watch-components": "ts-node --project tsconfig.scripts.json scripts/generate-component-builder/index.ts --watch",
+    "storybook": "storybook dev -p 6006",
+    "typecheck": "tsc --noEmit"
+  }
+}

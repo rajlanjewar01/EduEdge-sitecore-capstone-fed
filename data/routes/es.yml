@@ -1,0 +1,169 @@
+# Spanish version of the home route (mirrors en.yml; technical tags are left untranslated so filtering keeps working)
+id: home-page
+
+fields:
+  pageTitle: EduEdge Headless Learning Hub - Domina el desarrollo web moderno
+
+placeholders:
+  # ----------------------------------------------------
+  # Header Placeholder
+  # ----------------------------------------------------
+  jss-header:
+    - componentName: NavigationBar
+      fields:
+        logoText: "EduEdge"
+        logoImage:
+          src: "/assets/images/logo.svg"
+          alt: "Logotipo de EduEdge"
+        navLinks:
+          - title: "Cursos"
+            url: "/courses"
+          - title: "Recursos"
+            url: "/resources"
+          - title: "Rutas"
+            url: "/paths"
+          - title: "Comunidad"
+            url: "/community"
+          - title: "Acerca de"
+            url: "/about"
+        allowLanguageSwitching: true
+        searchPlaceholder: "Buscar"
+
+  # ----------------------------------------------------
+  # Main Placeholder
+  # ----------------------------------------------------
+  jss-main:
+    # Rendering 1: Hero Banner
+    - componentName: HeroBanner
+      fields:
+        heading: "Domina el desarrollo web headless moderno"
+        body: |
+          <p>Explora itinerarios prácticos de React, Next.js y Sitecore JSS.</p>
+        primaryCta:
+          text: "Empezar"
+          url: "/get-started"
+        secondaryCta:
+          text: "Ver programa"
+          url: "/curriculum"
+        heroImage:
+          src: "/assets/images/hero-illustration.svg"
+          alt: "Ilustración de la arquitectura de React, Next.js y Sitecore JSS"
+
+    # Rendering 2: Feature Promo Grid
+    - componentName: FeatureGrid
+      params:
+        columns: "3"
+        theme: "Light"
+      fields:
+        features:
+          - title: "Fundamentos de React y Next.js"
+            icon: "/assets/icons/react.svg"
+          - title: "Integración de CMS headless"
+            icon: "/assets/icons/cms.svg"
+          - title: "Arquitectura de Sitecore"
+            icon: "/assets/icons/sitecore.svg"
+
+    # Rendering 3: Interactive Resource Catalog
+    - componentName: InteractiveResourceCatalog
+      params:
+        defaultCategory: "All"
+        enableFiltering: "true"
+        enableBookmarking: "true"
+      fields:
+        sectionTitle: "Catálogo interactivo de recursos de aprendizaje"
+        searchPlaceholderText: "Busca cursos, etiquetas o habilidades..."
+        resources:
+          - id: "res-1"
+            title: "Creación de aplicaciones Next.js con JSS"
+            rating: "4.8"
+            tags: ["Next.js", "Sitecore JSS", "Intermediate"]
+            authorName: "Alex Rivera"
+            ctaText: "Ver módulo"
+            ctaUrl: "/courses/nextjs-jss"
+            isFeatured: true
+          - id: "res-2"
+            title: "GraphQL y Layout Service en profundidad"
+            rating: "4.9"
+            tags: ["Headless", "GraphQL", "Advanced"]
+            authorName: "Sarah Chen"
+            ctaText: "Ver módulo"
+            ctaUrl: "/courses/graphql-deep-dive"
+            isFeatured: true
+          - id: "res-3"
+            title: "TypeScript para componentes headless"
+            rating: "4.7"
+            tags: ["TypeScript", "React", "Beginner"]
+            authorName: "Marcus Vance"
+            ctaText: "Ver módulo"
+            ctaUrl: "/courses/typescript-headless"
+            isFeatured: false
+          - id: "res-4"
+            title: "Gestión del estado con React Hooks"
+            rating: "4.6"
+            tags: ["React", "Intermediate"]
+            authorName: "Elena Rostova"
+            ctaText: "Ver módulo"
+            ctaUrl: "/courses/react-hooks"
+            isFeatured: false
+          - id: "res-5"
+            title: "Configuración de placeholders de Sitecore"
+            rating: "4.8"
+            tags: ["JSS", "Sitecore", "Advanced"]
+            authorName: "Dave Kincaid"
+            ctaText: "Ver módulo"
+            ctaUrl: "/courses/sitecore-placeholders"
+            isFeatured: false
+          - id: "res-6"
+            title: "Parámetros de renderizado dinámicos"
+            rating: "4.5"
+            tags: ["JSS", "React", "Intermediate"]
+            authorName: "Tariq Mahmood"
+            ctaText: "Ver módulo"
+            ctaUrl: "/courses/rendering-parameters"
+            isFeatured: false
+
+    # Rendering 4: Newsletter Signup
+    - componentName: NewsletterSignup
+      fields:
+        heading: "Boletín / Suscripción"
+        subheading: "Suscríbete a nuestro boletín para que te resulte útil de inmediato como especificación del ejercicio."
+        inputPlaceholder: "Introduce tu correo electrónico"
+        buttonText: "Suscribirse"
+        disclaimerText: |
+          Al enviar tu correo, aceptas las condiciones generales y de privacidad. Para más información, consulta nuestra <a href='/privacy'>política de privacidad</a>.
+
+  # ----------------------------------------------------
+  # Footer Placeholder
+  # ----------------------------------------------------
+  jss-footer:
+    - componentName: GlobalFooter
+      fields:
+        columns:
+          - heading: "Enlaces rápidos"
+            links:
+              - text: "Sobre nosotros"
+                url: "/about"
+              - text: "Blog"
+                url: "/blog"
+              - text: "Contacto"
+                url: "/contact"
+          - heading: "Recursos"
+            links:
+              - text: "Recursos"
+                url: "/resources"
+              - text: "Condiciones del servicio"
+                url: "/terms"
+              - text: "Casos de éxito"
+                url: "/case-studies"
+          - heading: "Guías de Sitecore JSS"
+            links:
+              - text: "Guías de Sitecore JSS"
+                url: "/guides"
+              - text: "Consejos rápidos de Sitecore JSS"
+                url: "/tips"
+              - text: "Guías de mercado de Sitecore JSS"
+                url: "/market-guides"
+          - heading: "Legal y redes sociales"
+            links:
+              - text: "Política de privacidad"
+                url: "/privacy"
